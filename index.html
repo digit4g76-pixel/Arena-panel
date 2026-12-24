@@ -42,9 +42,9 @@ header{background:linear-gradient(120deg,var(--navy) 55%,var(--orange));border:0
 @keyframes pulse{from{opacity:.5}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.by{animation:none}}
 #online:not(:empty){background:#fff;color:var(--navy);border:2px solid var(--green);border-radius:20px;padding:4px 10px;font:700 12px system-ui;white-space:nowrap}
-nav{left:10px;right:10px;bottom:10px;background:#fff;border:2px solid var(--navy);border-radius:26px;padding:6px;max-width:620px;margin:auto}
+nav{left:6px;right:6px;bottom:10px;background:#fff;border:2px solid var(--navy);border-radius:26px;padding:6px;max-width:620px;margin:auto}
 nav[hidden]{display:none}
-nav button{color:var(--navy);padding:7px 2px;border-radius:20px;font-size:12px}
+nav button{flex:1;min-width:0;color:var(--navy);padding:7px 0;border-radius:18px;font-size:10px;letter-spacing:-.2px}
 nav button span{display:flex;justify-content:center;height:24px;align-items:center}
 nav button{position:relative}nav .count{position:absolute;top:2px;right:6px}
 .line{display:flex;gap:8px;align-items:flex-end;margin:6px 0}.line.mine{justify-content:flex-end}.line .msg{margin:0}.msg.mine{margin-left:0}
@@ -63,7 +63,7 @@ progress{display:block;width:100%;height:12px;margin-top:4px;accent-color:var(--
 <header><div class="brand"><div class="mark">A</div><div><b>Arena Admin</b><span class="by" id="brand">by Mudassar Inc.</span></div></div><span id="online"></span></header>
 <div id="toast" role="status"></div>
 <main id="app">Loading…</main>
-<nav id="nav" hidden><button data-go="matches"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5 5 5 0 0 1-3 2v3h3v2H8v-2h3v-3a5 5 0 0 1-3-2 5 5 0 0 1-5-5V6h4zM5 8v1a3 3 0 0 0 2 3V8zm12 0v4a3 3 0 0 0 2-3V8z"/></svg></span>Matches</button><button data-go="requests"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v2H2V6a1 1 0 0 1 1-1zM2 10h20v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm3 5v2h5v-2z"/></svg></span>Payments</button><button data-go="ranks"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M9 4h6v16H9zM2 10h6v10H2zM16 13h6v7h-6z"/></svg></span>Ranks</button><button data-go="polls"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h11v4H4zm0 6h7v4H4z"/></svg></span>Polls</button><button data-go="inbox"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-6 4V5a2 2 0 0 1 2-2z"/></svg></span>Chats</button><button data-go="settings"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h10v2H3zm14 0h4v2h-4zm-3-2h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zm-3-2h2v6H8z"/></svg></span>Settings</button></nav>
+<nav id="nav" hidden><button data-go="matches"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5 5 5 0 0 1-3 2v3h3v2H8v-2h3v-3a5 5 0 0 1-3-2 5 5 0 0 1-5-5V6h4zM5 8v1a3 3 0 0 0 2 3V8zm12 0v4a3 3 0 0 0 2-3V8z"/></svg></span>Matches</button><button data-go="requests"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v2H2V6a1 1 0 0 1 1-1zM2 10h20v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm3 5v2h5v-2z"/></svg></span>Payments</button><button data-go="ranks"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M9 4h6v16H9zM2 10h6v10H2zM16 13h6v7h-6z"/></svg></span>Ranks</button><button data-go="polls"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 4h16v4H4zm0 6h11v4H4zm0 6h7v4H4z"/></svg></span>Polls</button><button data-go="posts"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2c0-3 3-5 7-5s7 2 7 5v2zM17 11a3 3 0 1 0-1-5.8 6 6 0 0 1 0 5.6zM18 21v-2c0-1.8-.7-3.300-2-4.4 3.500.2 6 1.900 6 4.4v2z"/></svg></span>Posts</button><button data-go="inbox"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-6 4V5a2 2 0 0 1 2-2z"/></svg></span>Chats</button><button data-go="settings"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h10v2H3zm14 0h4v2h-4zm-3-2h2v6h-2zM3 16h4v2H3zm8 0h10v2H11zm-3-2h2v6H8z"/></svg></span>Settings</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb = supabase.createClient("https://tgsipyliswobinubibci.supabase.co", "sb_publishable_OmMYDGr5SyMELAiPIBc3aA_onRqJ47u", {auth:{flowType:"pkce"}});
@@ -426,7 +426,6 @@ async function inbox(){
   const list = await q(sb.from("chat_threads").select("*").order("created_at", {ascending: false}).limit(200));
   const unread = Object.fromEntries((await q(sb.rpc("chat_unread", {admin: true}))).map(r => [r.player_id, r.n]));
   if (id !== screen) return;
-  app.append(button("Player posts and comments", posts));
   if (!list.length) app.append(el("p", {className: "grey", textContent: "No messages yet."}));
   for (const m of list) app.append(el("div", {className: "card " + (unread[m.player_id] ? "open" : "")},
     el("div", {className: "team"}, logo(m.logo_path), el("div", null,
@@ -508,13 +507,19 @@ async function posts(){
   const id = page("Player posts");
   const list = await q(sb.from("posts").select("*,post_comments(*)").order("id", {ascending: false}).order("id", {referencedTable: "post_comments"}).limit(50));
   if (id !== screen) return;
-  const remove = (table, row) => button("Delete", async () => {
-    if (!confirm("Delete this for everyone?")) return;
-    await q(sb.from(table).delete().eq("id", row.id));
-    await posts();
-  });
+  const remove = (table, row) => el("div", null,
+    button(table === "posts" ? "Delete post" : "Delete comment", async () => {
+      if (!confirm("Delete this for everyone?")) return;
+      await q(sb.from(table).delete().eq("id", row.id));
+      toast("Deleted");
+      await posts();
+    }, true),
+    row.user_id === me ? "" : button("Ban this player", async () => {
+      if (!confirm(`Ban ${row.team_name}? They can't post or book until you unban them in Settings.`)) return;
+      await q(sb.rpc("set_banned", {p_user: row.user_id, p_banned: true}));
+      toast("Player banned");
+    }));
   const who = row => el("div", {className: "who-head"}, logo(row.logo_path), el("h3", {textContent: row.team_name}));
-  app.append(button("Back to chats", inbox));
   if (!list.length) app.append(el("p", {className: "grey", textContent: "No posts yet."}));
   for (const post of list)
     app.append(el("div", {className: "card"}, who(post), el("p", {textContent: post.body}), remove("posts", post),
@@ -734,7 +739,7 @@ nav.onclick = async e => {
   const b = e.target.closest("button");
   if (!b) return;
   for (const other of nav.children) other.className = other === b ? "on" : "";
-  try { await ({matches, requests, ranks, polls, inbox, settings})[b.dataset.go](); }
+  try { await ({matches, requests, ranks, polls, posts, inbox, settings})[b.dataset.go](); }
   catch (err) { toast(err.message, true); }
 };
 
