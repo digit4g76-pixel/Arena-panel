@@ -248,6 +248,64 @@ function winnerCard(t, players, winner){
   return card;
 }
 
+// Top-up and withdrawal requests (1 fragment = Rs 1)
+async function wallet(id){
+  const [tops, outs] = await Promise.all([
+    q(sb.from("topups").select("*").eq("status", "pending").order("id")),
+    q(sb.from("withdrawals").select("*").order("id", {ascending: false}).limit(40))
+  ]);
+  const waiting = outs.filter(w => w.status === "pending");
+  const [alerts, ledger] = await Promise.all([
+    tops.length ? q(sb.from("bank_alerts").select("*").in("tid", tops.map(t => t.tid))) : [],
+    waiting.length ? q(sb.from("wallet_ledger").select("*").in("user_id", waiting.map(w => w.user_id)).order("id", {ascending: false}).limit(1000)) : []
+  ]);
+  if (id !== screen) return;
+  const decide = async (name, args, done) => {
+    const {error} = await sb.rpc(name, args);
+    if (error) toast(error.message, true); else toast(done);
+    await requests();
+  };
+
+  app.append(el("h3", {textContent: `Top-up requests (${tops.length})`}));
+  for (const t of tops) {
+    const sms = alerts.find(a => a.tid === t.tid);
+    const [label, amount] = field("Amount to add", sms ? Math.floor(sms.amount) : t.claimed);
+    amount.type = "number";
+    app.append(el("div", {className: "card open"}, el("h3", {textContent: t.team_name || "Player"}),
+      el("div", {textContent: `Says they sent Rs ${t.claimed} · TID ${t.tid}`}),
+      el("div", {className: sms ? "green" : "gold", textContent: sms ? `Arena Pay got SMS: Rs ${sms.amount}` : "No SMS for this TID yet. Check your JazzCash."}),
+      label,
+      button("Approve", async () => {
+        const n = Math.floor(Number(amount.value));
+        if (!(n > 0)) return toast("Enter the amount", true);
+        if (!confirm(`Add ${n} fragments to ${t.team_name}?`)) return;
+        await decide("decide_topup", {p_id: t.id, p_amount: n}, "Fragments added");
+      }, true),
+      button("Reject", async () => {
+        if (confirm("Reject this top-up?")) await decide("decide_topup", {p_id: t.id, p_amount: 0}, "Rejected");
+      })));
+  }
+
+  app.append(el("h3", {textContent: `Withdrawal requests (${waiting.length})`}));
+  for (const w of waiting) {
+    const mine = ledger.filter(l => l.user_id === w.user_id);
+    const sum = kind => mine.filter(l => l.kind === kind).reduce((a, l) => a + l.amount, 0);
+    app.append(el("div", {className: "card live"}, el("h3", {textContent: `${w.team_name} · Rs ${w.amount}`}),
+      el("div", {textContent: `JazzCash ${w.account} · ${w.account_name}`, style: "user-select:all"}),
+      el("div", {className: "grey", textContent: `Topped up ${sum("topup")} · Won ${sum("prize")} · Spent ${-(sum("entry") + sum("refund"))} · Left after this ${mine.reduce((a, l) => a + l.amount, 0)}`}),
+      ...mine.slice(0, 8).map(l => el("div", {className: "grey", textContent: `${l.amount > 0 ? "+" : ""}${l.amount}  ${l.note}`})),
+      button("Copy number", async () => { await navigator.clipboard.writeText(w.account); toast("Copied"); }),
+      button("I have sent the money", async () => {
+        if (confirm(`Mark Rs ${w.amount} to ${w.account} as paid?`)) await decide("decide_withdraw", {p_id: w.id, p_paid: true}, "Marked paid");
+      }, true),
+      button("Reject and return fragments", async () => {
+        if (confirm("Reject and give the fragments back?")) await decide("decide_withdraw", {p_id: w.id, p_paid: false}, "Returned");
+      })));
+  }
+  for (const w of outs.filter(w => w.status !== "pending").slice(0, 10))
+    app.append(el("p", {className: "grey", textContent: `${w.team_name} · Rs ${w.amount} · ${w.status}`}));
+}
+
 async function requests(){
   const id = page("Payments");
   const [rows, history] = await Promise.all([
@@ -255,7 +313,9 @@ async function requests(){
     q(sb.from("payments").select("*").order("paid_at", {ascending: false}).limit(1000))
   ]);
   if (id !== screen) return;
-  if (!rows.length) app.append(el("p", {className: "grey", textContent: "No one is waiting for payment approval."}));
+  await wallet(id);
+  if (id !== screen) return;
+  if (rows.length) app.append(el("h3", {textContent: "Unpaid bookings"}));
   for (const r of rows) app.append(el("div", {className: "card open"},
     el("span", {className: "badge", textContent: `${r.tournaments.title} · Rs ${r.tournaments.entry_fee}`}),
     el("div", {className: "team"}, logo(r.profiles.logo_path), el("div", null,
